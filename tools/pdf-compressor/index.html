@@ -10,7 +10,7 @@
 <main id="main" class="w">
 <div class="crumb"><a href="/">Home</a> › <a href="/tools/">Free Tools</a> › PDF Compressor</div>
 <h1>PDF Compressor</h1><p class="lead">Make scanned and photo PDFs much smaller for email, job portals and forms. The tool recompresses the pictures inside the PDF and keeps text sharp. Your PDF never leaves your device.</p>
-<section class="box" aria-label="PDF Compressor"><label class="dz" id="dz" tabindex="0" role="button" aria-label="Choose PDF files to compress"><b>Drop PDF files here, or tap to choose</b><span>Scanned documents, photo PDFs and brochures · several files at once</span><input id="fi" type="file" accept="application/pdf,.pdf" multiple></label>
+<section class="box" aria-label="PDF Compressor"><label class="dz" id="dz" tabindex="0" role="button" aria-label="Choose PDF files to compress"><b>Drop PDF files here, or tap to choose</b><span>Scanned documents, photo PDFs and brochures · several files at once</span><input id="fi" type="file" accept="application/pdf,application/x-pdf,.pdf,.PDF" multiple></label>
 <div class="row2">
 <div><label for="mode">Compression</label><select id="mode"><option value="rec">Recommended (good quality)</option><option value="light">Light (best quality)</option><option value="strong">Strong (smaller file)</option><option value="extreme">Extreme (smallest file)</option><option value="target">Reach a target size</option></select></div>
 <div id="g1" hidden><label for="tv">Maximum size</label><div style="display:flex;gap:8px"><input id="tv" type="number" inputmode="decimal" min="1" value="500" style="flex:1;min-width:0"><select id="tu" style="width:84px"><option>KB</option><option>MB</option></select></div></div>
@@ -34,9 +34,11 @@ var P=window.NSPhoto,Z=window.NSPdf,files=[],results=[];
 var ICON='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#c62828"/><text x="32" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="19" fill="#fff">PDF</text></svg>');
 function fill(){$('g1').hidden=$('mode').value!=='target'}
 $('mode').onchange=fill;fill();
-function isPdf(f){return f.type==='application/pdf'||/\.pdf$/i.test(f.name)}
-P.dropzone($('dz'),$('fi'),function(a){var p=a.filter(isPdf),skip=a.length-p.length;files=files.concat(p);$('go').disabled=!files.length;
- $('st').textContent=files.length+' PDF file'+(files.length===1?'':'s')+' ready'+(skip?' ('+skip+' other file'+(skip>1?'s':'')+' ignored)':'')+'. Press "Compress PDF".'});
+function isPdf(f){return f.type==='application/pdf'||f.type==='application/x-pdf'||/\.pdf$/i.test(f.name)}
+/* Phones sometimes hand over a PDF with no type and no .pdf in the name: look at the first bytes ("%PDF") instead of trusting the name */
+function sniff(f){if(isPdf(f))return Promise.resolve(true);try{return f.slice(0,1024).arrayBuffer().then(function(b){return /%PDF-/.test(String.fromCharCode.apply(null,new Uint8Array(b)))},function(){return false})}catch(e){return Promise.resolve(false)}}
+P.dropzone($('dz'),$('fi'),function(a){Promise.all(a.map(sniff)).then(function(ok){var p=a.filter(function(f,i){return ok[i]}),skip=a.length-p.length;files=files.concat(p);$('go').disabled=!files.length;
+ $('st').textContent=!a.length?'':(files.length?files.length+' PDF file'+(files.length===1?'':'s')+' ready'+(skip?' ('+skip+' file'+(skip>1?'s':'')+' skipped: not a PDF)':'')+'. Press "Compress PDF".':'That file is not a PDF. Please choose a PDF file.')})});
 function why(sk){var k=Object.keys(sk||{});return k.length?k.map(function(x){return sk[x]+' '+x}).join(', '):''}
 $('go').onclick=async function(){
  var btn=this;btn.disabled=true;results=[];$('out').innerHTML='';$('dall').hidden=true;var pg=$('pg');pg.hidden=false;

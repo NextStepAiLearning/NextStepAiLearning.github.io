@@ -11,12 +11,12 @@ a{color:inherit}.w{max-width:1100px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.25;margin:0 0 .5em}
 h1{font-size:clamp(28px,5vw,44px)}h2{font-size:clamp(22px,3.4vw,30px)}h3{font-size:19px}
 .skip{position:absolute;left:-9999px;top:8px;z-index:99;background:var(--gold);color:var(--ink);padding:10px 14px;border-radius:10px}.skip:focus{left:8px}
-header{position:sticky;top:0;z-index:50;padding:10px 0;padding-top:calc(10px + env(safe-area-inset-top,0))}
+header{position:sticky;top:0;z-index:50;padding:10px 0}
 header .w{display:flex;align-items:center;gap:10px;background:rgba(11,21,48,.7);border:1px solid var(--gb);border-radius:20px;padding:9px 14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);max-width:1080px}
 html[data-theme=light] header .w{background:rgba(255,255,255,.72)}
 .lg{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}.wm{font:700 21px Sora,Inter,sans-serif;line-height:1.05;color:var(--tx)}.wm em{font-style:normal;color:var(--gold2)}.wm small{display:block;font:600 9px Inter,sans-serif;letter-spacing:4px;color:var(--gold)}
 html[data-theme=light] .wm small{color:#7a5a1f}
-nav{display:flex;gap:2px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0;flex:1;justify-content:flex-end}nav::-webkit-scrollbar{display:none}
+nav{display:flex;gap:2px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0;flex:1;justify-content:flex-start}nav>:first-child{margin-left:auto}nav::-webkit-scrollbar{display:none}
 nav a{font-size:15px;font-weight:600;padding:9px 12px;border-radius:11px;text-decoration:none;color:var(--tx)}nav a:hover,nav a[aria-current]{background:var(--gl)}
 nav .cta{background:linear-gradient(135deg,var(--gold),#ecd9a0);color:var(--ink)}html[data-theme=light] nav .cta{background:linear-gradient(135deg,#b88935,#e0bd74)}
 @media(max-width:760px){nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent 100%)}nav.s0{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}nav.s1{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30px);mask-image:linear-gradient(90deg,transparent 0,#000 30px)}}
@@ -94,3 +94,22 @@ details.kc .tw{max-height:360px;overflow:auto;margin:8px 0}details.kc table{widt
 /* v46: readable drop-down lists in dark and light */
 select option,select optgroup{background:#16224d;color:#f2f5ff}
 html[data-theme="light"] select option,html[data-theme="light"] select optgroup{background:#ffffff;color:#14264f}
+
+/* v51: phones - header is two rows (logo + toggles, then a full-width scrollable menu) and scrolls away with the page */
+@media(max-width:760px){header{position:relative}header .w{flex-wrap:wrap;row-gap:6px}.lg{flex:1 1 auto}nav{order:3;flex:1 0 100%;width:100%;margin:0 -4px}}
+
+/* v52: Background Remover editor */
+.bgt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.mb{padding:10px 13px;border-radius:12px;border:1px solid var(--gb);background:var(--in);color:var(--tx);font:650 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.mb:hover{border-color:var(--gold)}.mb.on{background:linear-gradient(135deg,#d4af5a,#ecd9a0);color:#0b1530;border-color:transparent}
+html[data-theme=light] .mb.on{background:linear-gradient(135deg,#b88935,#e0bd74)}
+.bgz{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.bgz .btn{margin:0}.btn.sm{padding:8px 13px;min-height:40px;font-size:14px}
+.bgv{overflow:auto;max-height:78vh;text-align:center;margin:10px 0;border:1px solid var(--gb);border-radius:12px;background:var(--in)}
+.bgc{position:relative;display:inline-block;line-height:0;vertical-align:top}
+.bgv canvas{display:block;max-width:none;height:auto;border:0;border-radius:0;user-select:none;-webkit-user-select:none}
+#cv.ck{background:repeating-conic-gradient(#cfcfcf 0 25%,#f4f4f4 0 50%) 0 0/24px 24px}
+.ring{position:absolute;pointer-events:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000;z-index:2}
+/* v52: Image to PDF page list */
+.item .ctl{display:flex;gap:6px}.item .ctl .btn{width:auto;margin:0;padding:8px 12px;min-height:40px}
+@media(max-width:520px){.item .ctl{grid-column:1/-1}.item .ctl .btn{flex:1}}
+.item img{transition:transform .15s}
